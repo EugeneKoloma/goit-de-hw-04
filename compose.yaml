@@ -1,0 +1,23 @@
+name: goit-de-hw-04
+services:
+  spark: &spark
+    image: apache/spark:3.5.5
+    working_dir: /work
+    volumes:
+      - .:/work:ro
+    environment:
+      SPARK_LOCAL_IP: 0.0.0.0
+    entrypoint: ["/opt/spark/bin/spark-submit"]
+    command: ["jobs.py", "1", "--hold", "86400"]
+    ports:
+      - "127.0.0.1:4040:4040"
+  spark2:
+    <<: *spark
+    command: ["jobs.py", "2", "--hold", "86400"]
+    ports:
+      - "127.0.0.1:4041:4040"
+  spark3:
+    <<: *spark
+    command: ["jobs.py", "3", "--hold", "86400"]
+    ports:
+      - "127.0.0.1:4042:4040"
